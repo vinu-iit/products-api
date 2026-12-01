@@ -17,10 +17,7 @@ classDiagram
     }
     class DigitalProduct {
         -String downloadUrl
-        -double fileSizeMB
-        -double discountedPrice
-        +getSummary() String
-        +applyDiscount(double rate) void
+        -        +applyDiscount(double rate) void
         +getDiscountedPrice() double
     }
     class PhysicalProduct {
@@ -35,4 +32,6 @@ classDiagram
     Product <|-- PhysicalProduct
     Discountable <|.. DigitalProduct
     Discountable <|.. PhysicalProduct
-```
+```double fileSizeMB
+        -double discountedPrice
+        +getSummary() String
