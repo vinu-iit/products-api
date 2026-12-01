@@ -28,6 +28,22 @@ classDiagram
         +deleteProduct(Long id) void
         +search(String name) List~Product~
     }
+    class ProductRepository {
+        <<interface>>
+        +findAll() List~Product~
+        +findById(id Long) Optional~Product~
+        +save(product Product) Product
+        +delete(id Long) void
+    }
+
+    class InMemoryProductRepository {
+        -store : Map~Long, Product~
+        -nextId : Long
+    }
+
+    ProductRepository <|.. InMemoryProductRepository
+    ProductController ..> ProductService
+    ProductService ..> ProductRepository
     ProductController ..> ProductService
     ProductService --> Product
 ```
